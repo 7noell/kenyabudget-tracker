@@ -1,0 +1,326 @@
+/* KenyaBudget Tracker - custom theme
+   Palette: navy blue + green (financial/trust) + white/gray accents */
+
+:root {
+    --kb-navy: #0b2545;
+    --kb-navy-light: #13315c;
+    --kb-green: #1e7d4a;
+    --kb-green-light: #27ae60;
+    --kb-gray: #f4f6f8;
+    --kb-border: #e3e7ec;
+
+    /* Shared easing/duration so every animation in the app feels consistent */
+    --kb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --kb-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --kb-dur-fast: 0.18s;
+    --kb-dur: 0.35s;
+    --kb-dur-slow: 0.6s;
+}
+
+[data-bs-theme="dark"] {
+    --kb-gray: #12161c;
+    --kb-border: #2a2f38;
+}
+
+body {
+    background-color: var(--kb-gray);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color var(--kb-dur) var(--kb-ease), color var(--kb-dur) var(--kb-ease);
+}
+
+main {
+    flex: 1;
+}
+
+/* Respect users who've asked their OS to minimize motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Navbar */
+.kb-navbar {
+    background: linear-gradient(90deg, var(--kb-navy) 0%, var(--kb-navy-light) 100%);
+}
+
+.kb-navbar .navbar-nav {
+    position: relative;
+}
+
+.kb-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+    transition: color var(--kb-dur-fast) ease;
+}
+
+.kb-navbar .nav-link.active,
+.kb-navbar .nav-link:hover {
+    color: #ffffff;
+}
+
+/* The "morphing" pill that glides behind whichever nav link is active/hovered.
+   Positioned/sized by JS (interactions.js) using each link's actual bounding box. */
+.kb-nav-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.14);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition: transform var(--kb-dur) var(--kb-ease), width var(--kb-dur) var(--kb-ease), opacity var(--kb-dur-fast) ease;
+}
+
+.kb-nav-pill.is-visible {
+    opacity: 1;
+}
+
+.kb-btn-logout {
+    background-color: var(--kb-green);
+    color: #fff;
+    border: none;
+    transition: background-color var(--kb-dur-fast) ease, transform var(--kb-dur-fast) var(--kb-ease-bounce);
+}
+
+.kb-btn-logout:hover {
+    background-color: var(--kb-green-light);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* Footer */
+.kb-footer {
+    color: #6c757d;
+    border-top: 1px solid var(--kb-border);
+    background-color: transparent;
+}
+
+/* Cards */
+.kb-card {
+    border: 1px solid var(--kb-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    background-color: var(--bs-body-bg);
+    transition: transform var(--kb-dur) var(--kb-ease), box-shadow var(--kb-dur) var(--kb-ease),
+                background-color var(--kb-dur) var(--kb-ease), border-color var(--kb-dur) var(--kb-ease);
+}
+
+.kb-card:hover {
+    box-shadow: 0 10px 24px rgba(11, 37, 69, 0.1);
+    transform: translateY(-3px);
+}
+
+.kb-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: #fff;
+    transition: transform var(--kb-dur) var(--kb-ease-bounce), border-radius var(--kb-dur-slow) var(--kb-ease);
+}
+
+/* A gentle "morph" — the circle softens toward a squircle and grows slightly
+   on hover, giving the stat cards a bit of tactile life without being gimmicky. */
+.kb-card:hover .kb-stat-icon {
+    transform: scale(1.08) rotate(-4deg);
+    border-radius: 30%;
+}
+
+.kb-stat-value {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+}
+
+.kb-bg-navy { background-color: var(--kb-navy); }
+.kb-bg-green { background-color: var(--kb-green); }
+.kb-text-navy { color: var(--kb-navy); }
+.kb-text-green { color: var(--kb-green); }
+
+/* Buttons */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--kb-dur-fast) var(--kb-ease-bounce), box-shadow var(--kb-dur-fast) ease,
+                background-color var(--kb-dur-fast) ease, border-color var(--kb-dur-fast) ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* Ripple dot spawned by interactions.js on click, expands and fades */
+.kb-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    transform: scale(0);
+    pointer-events: none;
+    animation: kb-ripple-expand 0.55s var(--kb-ease) forwards;
+}
+
+@keyframes kb-ripple-expand {
+    to {
+        transform: scale(2.6);
+        opacity: 0;
+    }
+}
+
+.btn-kb-primary {
+    background-color: var(--kb-green);
+    border-color: var(--kb-green);
+    color: #fff;
+}
+
+.btn-kb-primary:hover {
+    background-color: var(--kb-green-light);
+    border-color: var(--kb-green-light);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(30, 125, 74, 0.3);
+}
+
+.btn-kb-navy {
+    background-color: var(--kb-navy);
+    border-color: var(--kb-navy);
+    color: #fff;
+}
+
+.btn-kb-navy:hover {
+    background-color: var(--kb-navy-light);
+    border-color: var(--kb-navy-light);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(11, 37, 69, 0.3);
+}
+
+/* Auth pages */
+.kb-auth-wrapper {
+    max-width: 420px;
+    margin: 2rem auto;
+}
+
+.kb-auth-card {
+    border-radius: 1rem;
+    border: 1px solid var(--kb-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    animation: kb-fade-up var(--kb-dur-slow) var(--kb-ease) both;
+}
+
+/* Progress bars — width is set to 0 in HTML and animated to the real value
+   by interactions.js shortly after load, via the transition below, so budget
+   bars visibly "fill up" instead of snapping into place. */
+.progress {
+    height: 0.9rem;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 1s var(--kb-ease);
+}
+
+/* Tables */
+.table-responsive {
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.table tbody tr {
+    transition: background-color var(--kb-dur-fast) ease, opacity var(--kb-dur) var(--kb-ease),
+                transform var(--kb-dur) var(--kb-ease);
+}
+
+/* --- Reveal-on-load stagger ---
+   Elements start hidden/offset; interactions.js adds .kb-in with a small
+   per-item delay so lists/cards cascade in rather than popping in at once. */
+.kb-reveal {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.kb-reveal.kb-in {
+    animation: kb-fade-up var(--kb-dur-slow) var(--kb-ease) forwards;
+}
+
+@keyframes kb-fade-up {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Row/card being deleted: shrinks and fades before the form actually submits,
+   so removal feels intentional rather than an abrupt page jump.
+   The compound selector matches .kb-reveal.kb-in's specificity (both are
+   two-class selectors) so, combined with appearing later in this file, the
+   exit animation reliably wins on elements that were also staggered in. */
+.kb-exiting,
+.kb-reveal.kb-exiting {
+    animation: kb-exit var(--kb-dur) var(--kb-ease) forwards;
+}
+
+@keyframes kb-exit {
+    to {
+        opacity: 0;
+        transform: translateX(12px) scale(0.98);
+    }
+}
+
+/* Flash messages slide + fade in */
+.alert {
+    animation: kb-alert-in var(--kb-dur-slow) var(--kb-ease) both;
+}
+
+@keyframes kb-alert-in {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert.kb-dismissing {
+    animation: kb-alert-out var(--kb-dur) var(--kb-ease) forwards;
+}
+
+@keyframes kb-alert-out {
+    to {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+}
+
+/* Theme toggle button gets a little spin/pop when clicked */
+#themeToggle {
+    transition: transform var(--kb-dur) var(--kb-ease-bounce);
+}
+
+#themeToggle.kb-spin {
+    transform: rotate(180deg) scale(1.15);
+}
+
+/* Mobile tweaks */
+@media (max-width: 576px) {
+    .kb-stat-value {
+        font-size: 1.35rem;
+    }
+}

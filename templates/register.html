@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Register · {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="kb-auth-wrapper">
+    <div class="card kb-auth-card p-4">
+        <div class="text-center mb-3">
+            <i class="bi bi-piggy-bank-fill kb-text-green" style="font-size: 2.5rem;"></i>
+            <h3 class="fw-bold kb-text-navy mt-2">Create Your Account</h3>
+            <p class="text-muted mb-0">Start tracking your money smarter</p>
+        </div>
+        <form method="POST" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                {{ form.username.label(class="form-label fw-semibold") }}
+                {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""), placeholder="e.g. wanjiku_k") }}
+                {% for error in form.username.errors %}
+                    <div class="invalid-feedback">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form.email.label(class="form-label fw-semibold") }}
+                {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="you@example.com") }}
+                {% for error in form.email.errors %}
+                    <div class="invalid-feedback">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form.password.label(class="form-label fw-semibold") }}
+                {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else "")) }}
+                {% for error in form.password.errors %}
+                    <div class="invalid-feedback">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form.confirm_password.label(class="form-label fw-semibold") }}
+                {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else "")) }}
+                {% for error in form.confirm_password.errors %}
+                    <div class="invalid-feedback">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="form-check mb-3">
+                {{ form.agree(class="form-check-input" + (" is-invalid" if form.agree.errors else "")) }}
+                <label class="form-check-label small" for="agree">
+                    I have read and agree to the <a href="{{ url_for('privacy') }}" target="_blank" class="kb-text-green">Privacy Notice</a>
+                </label>
+                {% for error in form.agree.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+            </div>
+            {{ form.submit(class="btn btn-kb-primary w-100 py-2 fw-semibold") }}
+        </form>
+        <p class="text-center text-muted mt-3 mb-0">
+            Already have an account? <a href="{{ url_for('login') }}" class="kb-text-green fw-semibold text-decoration-none">Log in</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

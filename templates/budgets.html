@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Budgets · {{ app_name }}{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold kb-text-navy mb-1"><i class="bi bi-wallet2 me-1"></i>Budgets</h2>
+<p class="text-muted mb-4">Set and track your monthly budgets for {{ month_label }}</p>
+
+<div class="row g-3">
+    <!-- Set budget form -->
+    <div class="col-lg-4">
+        <div class="card kb-card p-3">
+            <h5 class="fw-bold kb-text-navy mb-3">Set a Budget</h5>
+            {% if available_categories %}
+            <form method="POST" novalidate>
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    {{ form.category.label(class="form-label fw-semibold") }}
+                    {{ form.category(class="form-select") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.amount.label(class="form-label fw-semibold") }}
+                    <div class="input-group">
+                        <span class="input-group-text">KES</span>
+                        {{ form.amount(class="form-control" + (" is-invalid" if form.amount.errors else ""), placeholder="0.00") }}
+                        {% for error in form.amount.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                    </div>
+                </div>
+                {{ form.submit(class="btn btn-kb-primary w-100") }}
+            </form>
+            {% else %}
+            <p class="text-muted mb-0">You've set a budget for every category this month. Nice work! You can still update amounts from the list.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Budget progress list -->
+    <div class="col-lg-8">
+        <div class="card kb-card p-3">
+            <h5 class="fw-bold kb-text-navy mb-3">This Month's Budgets</h5>
+            {% if progress %}
+                <div data-reveal-group>
+                {% for b in progress %}
+                <div class="mb-3 pb-3 kb-reveal kb-delete-target {% if not loop.last %}border-bottom{% endif %}">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="fw-semibold">{{ b.category }}</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="text-muted small">{{ b.spent | kes }} / {{ b.budget | kes }}</span>
+                            <form action="{{ url_for('delete_budget', budget_id=b.id) }}" method="POST" class="kb-delete-form"
+                                  data-confirm="Remove this budget?">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Remove budget">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="progress mb-1">
+                        <div class="progress-bar bg-{{ b.color }}" role="progressbar" style="width: 0%;" data-target-width="{{ b.pct }}"></div>
+                    </div>
+                    <div class="small text-muted">
+                        {% if b.remaining >= 0 %}
+                            {{ b.remaining | kes }} remaining ({{ '%.0f' % b.raw_pct }}% used)
+                        {% else %}
+                            <span class="text-danger fw-semibold">Over budget by {{ (b.remaining * -1) | kes }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted mb-0">No budgets set yet. Use the form to set your first monthly budget.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local database (never commit real user data)
+instance/*.db
+
+# Editor / OS
+.vscode/
+.DS_Store

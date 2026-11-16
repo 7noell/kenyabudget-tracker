@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Reports · {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold kb-text-navy mb-0"><i class="bi bi-pie-chart-fill me-1"></i>Reports</h2>
+        <p class="text-muted mb-0">Spending analysis for {{ month_label }}</p>
+    </div>
+    <a href="{{ url_for('export_csv', year=selected_year, month=selected_month) }}" class="btn btn-kb-navy mt-2 mt-md-0">
+        <i class="bi bi-download me-1"></i>Export CSV
+    </a>
+</div>
+
+<!-- Month selector -->
+<div class="card kb-card p-3 mb-4">
+    <form method="GET" class="row g-3 align-items-end">
+        <div class="col-6 col-md-3">
+            <label class="form-label small fw-semibold">Month</label>
+            <select name="month" class="form-select">
+                {% for m in range(1, 13) %}
+                <option value="{{ m }}" {% if m == selected_month %}selected{% endif %}>
+                    {{ ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m] }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label small fw-semibold">Year</label>
+            <select name="year" class="form-select">
+                {% for y in range(selected_year - 2, selected_year + 1) %}
+                <option value="{{ y }}" {% if y == selected_year %}selected{% endif %}>{{ y }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-6 col-md-3">
+            <button type="submit" class="btn btn-kb-navy w-100"><i class="bi bi-filter-circle me-1"></i>View</button>
+        </div>
+    </form>
+</div>
+
+<div class="row g-3">
+    <!-- Pie chart -->
+    <div class="col-lg-6">
+        <div class="card kb-card p-3 h-100">
+            <h5 class="fw-bold kb-text-navy mb-3">Spending by Category</h5>
+            {% if chart_labels %}
+                <canvas id="categoryPieChart" height="260"></canvas>
+                <p class="text-center fw-semibold mt-3 mb-0">Total: {{ total_month | kes }}</p>
+            {% else %}
+                <p class="text-muted mb-0">No expenses recorded for {{ month_label }}.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Monthly summary -->
+    <div class="col-lg-6">
+        <div class="card kb-card p-3 h-100">
+            <h5 class="fw-bold kb-text-navy mb-3">Monthly Summary (Last 6 Months)</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr><th>Month</th><th class="text-end">Total Spent</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for m in monthly_summary %}
+                        <tr class="{% if m.month == selected_month and m.year == selected_year %}table-active{% endif %}">
+                            <td>{{ m.label }}</td>
+                            <td class="text-end fw-semibold">{{ m.total | kes }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if chart_labels %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+    const ctx = document.getElementById('categoryPieChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: {{ chart_labels | tojson }},
+            datasets: [{
+                data: {{ chart_values | tojson }},
+                backgroundColor: [
+                    '#0b2545', '#1e7d4a', '#27ae60', '#13315c',
+                    '#2c8fb0', '#e0a800', '#c0392b', '#7f8c8d', '#8e44ad'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

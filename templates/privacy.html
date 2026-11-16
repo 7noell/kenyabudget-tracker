@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Privacy Notice · {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card kb-card p-4">
+            <h2 class="fw-bold kb-text-navy">Privacy Notice</h2>
+            <p class="text-muted">Last updated: October 2026</p>
+            <p>{{ app_name }} is a student project that helps you track your spending and budgets in Kenya Shillings. This notice explains what personal data it keeps and what you can do about it. It is written with the Kenya Data Protection Act, 2019 in mind.</p>
+
+            <h5 class="fw-bold kb-text-navy mt-3">1. Who is responsible</h5>
+            <p>The app is run by {{ developer_name }}. Questions or requests: <a href="mailto:{{ contact_email }}" class="kb-text-green">{{ contact_email }}</a>.</p>
+
+            <h5 class="fw-bold kb-text-navy mt-3">2. What we collect</h5>
+            <ul>
+                <li><strong>Account details:</strong> your username, your email address and your password. The password is stored only as a one-way scrambled value (a hash), so nobody, including the developer, can read it.</li>
+                <li><strong>What you enter:</strong> your expenses (date, amount, category and optional description) and your monthly budgets.</li>
+                <li><strong>Technical data:</strong> the hosting service may keep ordinary server logs, which can include your IP address.</li>
+            </ul>
+
+            <h5 class="fw-bold kb-text-navy mt-3">3. Why we use it</h5>
+            <p>Only to run the app for you: to show your own expenses, budgets, charts and alerts, and to email you a link if you forget your password. We do not sell your data, we show no advertising, and we use no analytics or tracking tools. You agree to this notice when you create your account.</p>
+
+            <h5 class="fw-bold kb-text-navy mt-3">4. Who else handles it</h5>
+            <ul>
+                <li>The <strong>hosting provider</strong> stores the app and its database.</li>
+                <li>An <strong>email service</strong> delivers password reset emails.</li>
+                <li>Public <strong>content delivery networks</strong> supply the design and chart libraries, so your browser contacts them when a page loads and they may see your IP address.</li>
+            </ul>
+
+            <h5 class="fw-bold kb-text-navy mt-3">5. Cookies and browser storage</h5>
+            <p>The app uses one session cookie to keep you logged in and stores your light or dark mode choice in your browser. Both are needed for the app to work. There are no advertising or tracking cookies.</p>
+
+            <h5 class="fw-bold kb-text-navy mt-3">6. How long we keep it</h5>
+            <p>Until you delete your account. Deleting it removes your profile, expenses and budgets straight away. Copies in routine backups disappear when those backups are replaced.</p>
+
+            <h5 class="fw-bold kb-text-navy mt-3">7. How we protect it</h5>
+            <p>Passwords are hashed, the live site uses HTTPS, each account can only see its own data, forms are protected against forged requests, and password reset links expire after 30 minutes and work once. No system is perfectly secure, so please choose a strong password and do not reuse it.</p>
+
+            <h5 class="fw-bold kb-text-navy mt-3">8. Your rights</h5>
+            <p>You can see and download your data, ask for corrections, withdraw your consent and delete your account at any time. Use the <strong>Account</strong> page after you log in, or email us. If you are not satisfied, you may complain to the Office of the Data Protection Commissioner (ODPC) in Kenya.</p>
+
+            <h5 class="fw-bold kb-text-navy mt-3">9. Who it is for</h5>
+            <p>{{ app_name }} is meant for people aged 18 and over.</p>
+
+            <h5 class="fw-bold kb-text-navy mt-3">10. Important note</h5>
+            <p class="mb-0">{{ app_name }} is a budgeting aid. It does not give financial advice, and you are responsible for your own money decisions. We may update this notice, and the date above will change when we do.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
